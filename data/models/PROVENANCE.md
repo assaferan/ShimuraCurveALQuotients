@@ -584,9 +584,12 @@ is neither merged nor agreed as proved; at the three bases with N > 1 every equa
 term, and so does every hyperelliptic cover written over one of these conics. Nothing fixes which
 quadratic twist of the conic is stored beyond the covers of a single key agreeing with one another;
 the trace-formula counts above see only the curves of genus >= 1; and no published equation reaches
-these bases. The genus-0 quotients of the base with N = 1 do not rest on that term (at N = 1 Schofer's formula
-has no m = 0 term and the code applies no multiplier); for them, and for the hyperelliptic covers
-written over them, what is unverified is only the twist of the conic.
+these bases. The genus-0 quotients of the base with N = 1 do not rest on that term. At N = 1 there is no term at a prime of the level, and every CM point at
+which the build of X_0^330(1) evaluated the forms has a fundamental discriminant (-3, -67, -88, -115, -132, -660, -1320, from
+the build log), so no term at a conductor prime arises either; the code applies no multiplier. This
+is a property of the points chosen, not of D being even: the star also has CM points of degree at
+most 2 at the non-fundamental discriminants -147 and -507 (conductors 7 and 13), which the build did not use. For these quotients, and for the hyperelliptic covers written over them, what is unverified is
+only the twist of the conic.
 
 The 12 curves stored as a pair over a conic (6 in `models_330_1.m`, 3 in `models_6_55.m`, 3 in
 `models_10_33.m`, of genus 3 to 7) are outside that trace-formula check, which covers the
@@ -620,9 +623,12 @@ is neither merged nor agreed as proved; at the two bases with N > 1 every equati
 term, and so does every hyperelliptic cover written over one of these conics. Nothing fixes which
 quadratic twist of the conic is stored beyond the covers of a single key agreeing with one another;
 the trace-formula counts above see only the curves of genus >= 1; and no published equation reaches
-these bases. The genus-0 quotients of the base with N = 1 do not rest on that term (at N = 1 Schofer's formula
-has no m = 0 term and the code applies no multiplier); for them, and for the hyperelliptic covers
-written over them, what is unverified is only the twist of the conic.
+these bases. The genus-0 quotients of the base with N = 1 do not rest on that term. At N = 1 there is no term at a prime of the level, and every CM point at
+which the build of X_0^510(1) evaluated the forms has a fundamental discriminant (-3, -40, -88, -148, -163, -187, -228, -340, -408, from
+the build log), so no term at a conductor prime arises either; the code applies no multiplier. This
+is a property of the points chosen, not of D being even: the star also has CM points of degree at
+most 2 at the non-fundamental discriminants -147, -363 and -507 (conductors 7, 11 and 13), which the build did not use. For these quotients, and for the hyperelliptic covers written over them, what is unverified is
+only the twist of the conic.
 ## Level M = 780: X_0^390(1), X_0^6(65), X_0^10(39), X_0^26(15) (2026-10-11, branch level-780-models)
 
 The first polytope every base of the level-780 group asks for, (780, 274, 0), is committed here as
@@ -654,9 +660,10 @@ is neither merged nor agreed as proved; at the three bases with N > 1 every equa
 term, and so does every hyperelliptic cover written over one of these conics. Nothing fixes which
 quadratic twist of the conic is stored beyond the covers of a single key agreeing with one another;
 the trace-formula counts above see only the curves of genus >= 1; and no published equation reaches
-these bases. The genus-0 quotients of the base with N = 1 do not rest on that term (at N = 1 Schofer's formula
-has no m = 0 term and the code applies no multiplier); for them, and for the hyperelliptic covers
-written over them, what is unverified is only the twist of the conic.
+these bases. The genus-0 quotients of the base with N = 1 do not rest on that term. At N = 1 there is no term at a prime of the level, and every CM point at
+which the build of X_0^390(1) evaluated the forms has a fundamental discriminant (-52, -67, -115, -123, -132, -148, -195, -312, -520, from
+the build log), so no term at a conductor prime arises either; the code applies no multiplier. For these quotients, and for the hyperelliptic covers written over them, what is unverified is
+only the twist of the conic.
 
 The 5 curves of `models_10_39.m` stored as a pair over a conic (all of genus 3) are outside that
 trace-formula check, which covers the hyperelliptic entries only. All 5 were checked by hand in the
@@ -732,9 +739,12 @@ is neither merged nor agreed as proved; at the two bases with N > 1, the five ge
 `6_77` and `22_21`, every equation rests on that term, and so does every hyperelliptic cover
 written over one of these conics. Nothing fixes which quadratic twist of the conic is stored beyond
 the covers of a single key agreeing with one another; the trace-formula counts above see only the
-curves of genus >= 1; and no published equation reaches these bases. The 11 genus-0 quotients of `462_1` do not rest on that term (at N = 1 Schofer's formula has no
-m = 0 term and the code applies no multiplier); for them, and for the hyperelliptic covers written
-over them, what is unverified is only the twist of the conic.
+curves of genus >= 1; and no published equation reaches these bases. The 11 genus-0 quotients of `462_1` do not rest on that term. At N = 1 there is no term at a prime of the level, and every CM point at
+which the build of X_0^462(1) evaluated the forms has a fundamental discriminant (-4, -67, -88, -91, -148, -163, -168, -232, -1848, from
+the build log), so no term at a conductor prime arises either; the code applies no multiplier. This
+is a property of the points chosen, not of D being even: the star also has CM points of degree at
+most 2 at the non-fundamental discriminant -100 (conductor 5), which the build did not use. For these quotients, and for the hyperelliptic covers written over them, what is unverified is
+only the twist of the conic.
 
 The nine curves stored as a pair over a conic (6 in `models_462_1.m`, 3 in `models_6_77.m`) were
 left out of the trace-formula checks above, as those sections say. #106 adds a test
