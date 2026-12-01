@@ -248,9 +248,14 @@ procedure test_DualGraphMetric()
     assert IsHyperellipticMetricGraph(2, [<1,2>, <1,2>, <1,1>, <2,2>], [1,1,5,7], 3, []);
     assert not IsHyperellipticMetricGraph(2, [<1,2>, <1,2>, <1,1>, <2,2>], [1,2,5,7], 3, []);
     assert not IsHyperellipticMetricGraph(2, [<1,2>, <1,2>, <1,1>, <2,2>], [1,2,5,5], 3, []);
-    // residual action: the involution must commute with every given map ((1 3)(2 4) is an
-    // automorphism of C commuting with (1 2)(3 4); the rotation 1 -> 2 -> 3 -> 4 -> 1 does not)
+    // residual action: the involution must commute with every given map.  (1 3)(2 4) and (1 4)(2 3)
+    // are automorphisms of C, and both commute with (1 2)(3 4).  Every automorphism of C does: the
+    // involution with tree quotient of a 2-edge-connected graph of genus >= 2 is unique, hence
+    // central (Baker--Norine, Cor. 5.18), so no automorphism can make this check fail.  The rotation
+    // 1 -> 2 -> 3 -> 4 -> 1 is not an automorphism of C; it is passed only to check that the search
+    // refuses an involution that does not commute with a given map.
     assert IsHyperellipticMetricGraph(4, C, [1,1,1,1,3,3], 3, [[3,4,1,2]]);
+    assert IsHyperellipticMetricGraph(4, C, [1,1,1,1,3,3], 3, [[4,3,2,1]]);
     assert not IsHyperellipticMetricGraph(4, C, [1,1,1,1,3,3], 3, [[2,3,4,1]]);
     // the stable model keeps the lengths: a path 1-2-3 of lengths 2, 3 with a pendant edge at 2
     // and parallel edges 1-3 (lengths 1, 1) becomes a banana with lengths 1, 1, 5

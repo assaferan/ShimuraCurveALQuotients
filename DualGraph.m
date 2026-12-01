@@ -1,21 +1,33 @@
 // Dual graph of the special fibre at p | D of X_0^D(N)/W, and the graph-hyperellipticity test.
 //
-// Y = X_0^D(N)/W, D > 1, gcd(D, N) = 1, p | D.  Y over Z_p is a Mumford curve whose
-// stable special fibre has dual graph the minimised quotient graph G_W (Padurariu--Saia,
-// arXiv:2509.25368, Thm 2.6, after Ogg 1985 and Bertolini--Darmon 1996).  gon(graph) <= gon(Y)
-// (Baker 2008).  A 2-edge-connected graph of genus >= 2 has gonality 2 iff it has an involution
-// whose quotient is a tree (Baker--Norine 2009, Chan 2013), i.e. with chi(Fix) = g + 1.  Lengths
-// are ignored (unweighted): an isometric involution is in particular a combinatorial one, so "no
-// combinatorial involution" is sound for every choice of lengths.
+// Y = X_0^D(N)/W, D > 1, gcd(D, N) = 1, p | D.  Y over Z_p is a Mumford curve, uniformised by the
+// Drinfeld upper half plane (Cerednik--Drinfeld, as stated by Boutot--Carayol, Asterisque 196-197
+// (1991), Theoreme [Kurihara] in III.5.4.3, p. 145).  Its hypotheses (III.5.3.3, pp. 143-144) are
+// conditions on the level group away from p, which an Eichler order of level N prime to p
+// satisfies, so N need not be squarefree; Boutot--Carayol do not state this case.  The stable
+// special fibre has dual graph the minimised quotient graph G_W (for squarefree N: Padurariu--Saia,
+// arXiv:2509.25368v2, Thm 2.6, after Ogg 1985 and Bertolini--Darmon 1996).  If Y is hyperelliptic
+// then so is its dual graph, in any residue characteristic (Baker, Specialization of linear systems
+// from curves to graphs, Algebra Number Theory 2 (2008), Cor. 3.5).  A 2-edge-connected graph of
+// genus >= 2 is hyperelliptic iff it has an involution whose quotient is a tree (Baker--Norine,
+// Harmonic morphisms and hyperelliptic graphs, arXiv:0707.1309v2; Chan, Tropical hyperelliptic
+// curves, J. Algebraic Combin. 37 (2013), Thm 3.2, and Thm 3.12 when bridges are allowed), i.e.
+// with chi(Fix) = g + 1.  Lengths are ignored (unweighted): an isometric involution is in particular
+// a combinatorial one, so "no combinatorial involution" is sound for every choice of lengths.
 //
 // The metric refinement (Metric := true).  The special fibre of the stable model is the minimised
-// graph with edge lengths the orders of the edge stabilisers in the extended group (Kurihara 1979):
-// for an edge e of G_W this is |O_R(I_e)^x| . |W| / |W-orbit of e|, and lengths add when two edges
-// are merged at a vertex of valence 2 (Chan 2013, bridges contracted).  The hyperelliptic
-// involution of the metric graph is unique (Chan, Thm 1.2), so it is an isometry and commutes with
-// every automorphism, in particular with the residual action of W_full/W on Y.  The refinement
-// therefore searches only isometric involutions commuting with that action; an involution of the
-// curve with tree quotient always survives, so a failed search is a proof of non-hyperellipticity.
+// graph with edge lengths the orders of the edge stabilisers in the extended group (Kurihara,
+// J. Fac. Sci. Univ. Tokyo Sect. IA 25 (1979), Prop. 3-2, p. 286, where the length of an edge of a
+// quotient is that of the edge times the order of its stabiliser): for an edge e of G_W this is
+// |O_R(I_e)^x| . |W| / |W-orbit of e| (Padurariu--Saia, Sec. 2.3 and Algorithm 3.1 step (1)).
+// Minimising deletes leaves and adds the lengths of the two edges at a vertex of valence 2
+// (Baker--Payne--Rabinoff, arXiv:1404.0279v1, Prop. 4.21 and Thm 4.22).  The involution with tree
+// quotient of a metric graph is an isometry (Chan, Claim 3.3) and is unique once bridges are
+// contracted (Chan, Cor. 3.8 and Cor. 3.11).  So for sigma in the residual action of W_full/W,
+// sigma i sigma^-1 is again an involution with tree quotient, hence equal to i: i commutes with that
+// action (the argument of Baker--Norine, Cor. 5.18).  The refinement therefore searches only
+// isometric involutions commuting with that action; requiring commutation shortens the search and
+// never changes its answer.  By Baker's Cor. 3.5, a failed search proves Y is not hyperelliptic.
 //
 // Graph G (Kurihara; Padurariu--Saia 2.3).  B' = definite algebra of discriminant D/p, O an Eichler
 // order of level N, OO the level-Np suborder.  Vertices (v, +) and (v, -) for the h left ideal
