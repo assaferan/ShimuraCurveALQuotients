@@ -1023,9 +1023,10 @@ intrinsic NelsonHyperellipticModel(V::Rec : Involution := 0, Digits := 0, PrimeC
         noise := Maximum([ RR | Abs(Imaginary(Bq)), Abs(Real(A) - Real(Cq)), Abs(Imaginary(A) + Imaginary(Cq))/2,
                            dsf gt 0 select Abs(Imaginary(A)) else 0, 10^(-acc) ]);
         okK, AK, bound := NelsonRecogniseInQuadraticField(A, Cq, dsf, RR ! (2*noise));
-        vprintf NelsonShimizu, 1: "fixed points of u conjugate over Q(sqrt %o); noise %o, so denominators are certified to %o\n",
-            dsf, RealField(6) ! noise, bound;
-        require okK : Sprintf("the fixed points of u are conjugate over Q(sqrt %o) and B = %o, but A is not recognised in that field at accuracy %o (denominators certified up to %o)", dsf, Br, RealField(4) ! noise, bound);
+        unique := Floor(Sqrt(1 / (2 * (RR ! (2*noise)))));
+        vprintf NelsonShimizu, 1: "fixed points of u conjugate over Q(sqrt %o); noise %o, so a denominator is unique below %o and expected below %o\n",
+            dsf, RealField(6) ! noise, unique, bound;
+        require okK : Sprintf("the fixed points of u are conjugate over Q(sqrt %o) and B = %o, but A is not recognised in that field at accuracy %o (searched up to denominator %o)", dsf, Br, RealField(4) ! noise, bound);
         diag`Arat := AK; diag`Brat := Br; diag`Crat := Parent(AK) ! 0;
         diag`recognised := [true, true, true];
         vprintf NelsonShimizu, 1: "A = %o in Q(sqrt %o)\n", AK, dsf;
@@ -1635,9 +1636,11 @@ intrinsic NelsonRecogniseInQuadraticField(A::FldComElt, C::FldComElt, d::RngIntE
  (A + C)/2 and (A - C)/(2 sqrt d) at absolute accuracy eps, by lattice reduction on the pair.
  A solution is accepted when both residuals are below eps r and r is below the bound
  (1/(2 eps^2))^(1/3), the denominator up to which a spurious simultaneous approximation of two
- numbers to that accuracy is not expected; the bound is returned as the third value.  As with
- any such recognition, the result is certain only relative to that bound, and an element of K of
- larger height is missed, not misread.}
+ numbers to that accuracy is not expected; the bound is returned as the third value.  The answer
+ is unique only for r below (2 eps)^(-1/2): two distinct elements of K with denominators at most R
+ differ by at least 1/R^2 in one coordinate.  Between the two bounds the recognition holds in the
+ expected sense only and needs an independent confirmation, such as point counts of the curve it
+ leads to.}
     RR := Parent(eps);
     K := QuadraticField(d); w := K.1;
     sd := Sqrt(RR ! Abs(d));

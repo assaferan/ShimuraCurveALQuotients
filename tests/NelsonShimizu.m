@@ -332,11 +332,12 @@ assert qeps(B185, exB) gt 1/2;               // refused
 assert qeps(short, exC) lt 1/100;            // accepted
 
 // [14] EXACT MODEL against CODE-DERIVED: at the three bases where this pipeline and the exact
-//      construction have both produced a model, they must agree over Q.  The equations below are
-//      what this code printed (regression values, with the commands in data/nelson/ and in the
-//      write-up); the curves they are compared with are read from data/models/, where they were
+//      construction have both produced a model, they must agree over Q.  The equations for
+//      X_0^39(11) and X_0^55(7) are the fits to Nelson's values made on the campaign branch
+//      (vvdata/weyl-campaign/nelson/hyp16/, invariants recognised at 26 digits; see
+//      data/models/PROVENANCE.md); X_0^1326(1) is the model recovered in [5] from the banked
+//      values.  The curves they are compared with are read from data/models/, where they were
 //      put by the Heegner-height construction, which shares no step with the evaluation here.
-//      X_0^1326(1) is also the model recovered in [5] from the banked values.
 pairs := [* <[Integers()|1,11,39,429], "data/models/models_39_11.m",
              HyperellipticCurve(-3*x^7-22*x^6-55*x^5-69*x^4-55*x^3-22*x^2-3*x, x^4+x^3+x^2+x+1)>,
            <[Integers()|1,35,55,77], "data/models/models_55_7.m",

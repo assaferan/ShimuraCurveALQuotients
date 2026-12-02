@@ -331,11 +331,15 @@ The descent goes as follows. $K$ is read off the arithmetic: the fixed points of
 CM points, their fields of definition contain $K$, and $K$ is the quadratic subfield they have in
 common (at the base above, one discriminant, $-7752$, carries all four points, over a quartic
 field whose quadratic subfield is $\Q(\sqrt{-2})$). $A$ is then recognised in $K$ by simultaneous
-rational approximation of its two coordinates, which certifies a denominator up to about
-$(2\varepsilon^2)^{-1/3}$ at absolute accuracy $\varepsilon$. At the base above the data give
-$\varepsilon=4.4\cdot10^{-15}$, hence denominators up to $2.97\cdot10^9$, and the $A$ found has
-denominator $1\,262\,027\,560$, inside that bound; a fraction of larger height would be missed,
-not misread. Write $F(x)=g_0(\mu x^2)$ with
+rational approximation of its two coordinates at absolute accuracy $\varepsilon$. Two distinct
+elements of $K$ with denominators at most $R$ differ by at least $1/R^2$ in one coordinate, so the
+element found is the only one within $\varepsilon$ when its denominator is below
+$(2\varepsilon)^{-1/2}$; up to $(2\varepsilon^2)^{-1/3}$ a spurious simultaneous approximation is
+not expected, but not excluded. At the base above the data give $\varepsilon=4.4\cdot10^{-15}$, so
+the two bounds are $1.1\cdot10^7$ and $2.97\cdot10^9$, and the $A$ found has denominator
+$1\,262\,027\,560$, between them. $A$ is therefore recognised in the expected sense only, and what
+confirms it is the curve it leads to, whose point counts agree with the trace formula at every
+prime tested. Write $F(x)=g_0(\mu x^2)$ with
 $g_0(t)=1+t+At^2+A^2Bt^3+A^3B^2Ct^4$ and $\mu\in K^\times$. The identity
 $t^4g_0(1/t)=A^3B^2C\,g_0^\sigma(t/ABC)$ turns the condition that the branch divisor be
 Galois-stable, $F^\sigma(x)=c\,x^8F(a/x)$, into the norm equation
