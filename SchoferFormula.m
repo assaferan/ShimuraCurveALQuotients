@@ -1963,28 +1963,9 @@ intrinsic FieldOfDefinitionOfCMPoint(X::ShimuraQuot, d::RngIntElt) -> Fld
     idA := hom<Aabs -> Aabs | Aabs.1>;
     if not trivial then am := ArtinMap(Aext); end if;
 
-    // Extra Atkin-Lehner twist sigma_{w0} on A_abs from the reflection m*w0 in W.  Magma's Artin
-    // map is defined only on ideals coprime to the modulus it chose for the ring class field, and
-    // refuses frakb_w0 otherwise ("Element is not in the codomain of the map": d = -100 on
-    // X_0^21(2), w0 = 2, the prime above 2); the slow routine does not go through the Artin map,
-    // so it answers those cases.
+    // Extra Atkin-Lehner twist sigma_{w0} on A_abs from the reflection m*w0 in W.
     frakb_w0 := &*[Parent(1*OK) | pa[1]^(pa[2] div 2) : pa in Factorization(w0*OK)];
-    // Both sides of this are needed.  When A_abs is K every Artin symbol is the identity and the
-    // map must not be built at all, since Magma caches it on the number field and would hand back
-    // the map of another discriminant's modulus.  Otherwise it is built, and it can still refuse
-    // the twist ideal -- the map is defined only on ideals coprime to the modulus it chose for the
-    // ring class field (d = -100 on X_0^21(2), w0 = 2, the prime above 2) -- and the slow routine,
-    // which does not go through the Artin map, answers those cases.
-    if trivial then
-        tw := idA;
-    else
-        try
-            tw := (NFA_to_abs^-1)*am(frakb_w0)*NFA_to_abs;
-        catch e
-            vprintf ShimuraQuotients, 2 : "\n\tFieldOfDefinitionOfCMPoint(d = %o): the Artin map refuses the twist ideal; using the slow routine", d;
-            return FieldOfDefinitionOfCMPointSlow(X, d);
-        end try;
-    end if;
+    tw := trivial select idA else (NFA_to_abs^-1)*am(frakb_w0)*NFA_to_abs;
 
     // The class [a] of Lemma 5.10 comes from the Eichler order (CMConjugationIdeal).  [GR]'s
     // condition B ~ (d, m N(a)) is kept as a check: it is necessary, and for a maximal order
